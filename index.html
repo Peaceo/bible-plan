@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bible Plan">
+<title>9-Month Bible Reading Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #085041;
+  --green-mid: #0F6E56;
+  --green: #1D9E75;
+  --green-light: #5DCAA5;
+  --green-pale: #E1F5EE;
+  --blue-dark: #0C447C;
+  --blue-mid: #185FA5;
+  --blue: #378ADD;
+  --blue-light: #85B7EB;
+  --blue-pale: #E6F1FB;
+  --gold: #BA7517;
+  --gold-pale: #FAEEDA;
+  --text: #1a1a1a;
+  --text-muted: #6b7280;
+  --text-faint: #9ca3af;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.15);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 99px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* HEADER */
+.app-header {
+  background: var(--green-dark);
+  color: white;
+  padding: 20px 16px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-header h1 {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 2px;
+}
+.app-header p {
+  font-size: 12px;
+  opacity: 0.7;
+  font-weight: 300;
+}
+.header-prog {
+  margin-top: 12px;
+}
+.prog-track {
+  background: rgba(255,255,255,0.2);
+  border-radius: 99px;
+  height: 4px;
+  overflow: hidden;
+}
+.prog-fill {
+  background: var(--green-light);
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+.prog-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* TODAY BANNER */
+.today-banner {
+  margin: 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--green-light);
+  overflow: hidden;
+  animation: slideDown 0.4s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.banner-top {
+  background: var(--green-pale);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.banner-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.banner-icon svg { width: 14px; height: 14px; fill: white; }
+.banner-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.banner-date {
+  font-size: 11px;
+  color: var(--green-mid);
+  margin-left: auto;
+}
+.banner-body {
+  padding: 12px 14px;
+}
+.banner-day {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.banner-reading {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.banner-verse {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  border-left: 2px solid var(--green-light);
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+.banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.banner-btn:hover { background: var(--green-mid); }
+.banner-btn svg { width: 13px; height: 13px; fill: white; }
+
+/* FINISHED BANNER */
+.finished-banner {
+  margin: 0 16px 16px;
+  background: var(--gold-pale);
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-align: center;
+  animation: slideDown 0.4s ease;
+}
+.finished-banner h3 {
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.finished-banner p {
+  font-size: 13px;
+  color: var(--gold);
+  opacity: 0.85;
+}
+
+/* MONTH TABS */
+.tabs-wrap {
+  padding: 0 16px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+.tabs {
+  display: flex;
+  gap: 6px;
+  width: max-content;
+}
+.tab {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.tab.active {
+  background: var(--green-dark);
+  color: white;
+  border-color: var(--green-dark);
+}
+.tab:hover:not(.active) { background: var(--green-pale); color: var(--green-dark); border-color: var(--green-light); }
+
+/* SECTION LABEL */
+.section-label {
+  padding: 0 16px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+/* READING CARDS */
+.cards {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.week-group {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.week-label-row {
+  padding: 8px 14px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.day-row {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.day-row:last-child { border-bottom: none; }
+.day-row:active { background: var(--bg); }
+.day-row.done-row { background: var(--green-pale); }
+.day-row.today-row { background: #f0fdf9; }
+
+.day-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.done-row .day-check {
+  background: var(--green);
+  border-color: var(--green);
+}
+.done-row .day-check::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px,-1px);
+}
+.today-row .day-check {
+  border-color: var(--green);
+  border-width: 2px;
+}
+
+.day-info { flex: 1; min-width: 0; }
+.day-num-label {
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-bottom: 1px;
+}
+.today-row .day-num-label { color: var(--green-mid); font-weight: 500; }
+.day-reading {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.done-row .day-reading { color: var(--green-dark); }
+.day-book-tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  margin-top: 2px;
+  font-weight: 500;
+}
+.tag-ot { background: var(--green-pale); color: var(--green-dark); }
+.tag-nt { background: var(--blue-pale); color: var(--blue-dark); }
+.today-badge {
+  font-size: 10px;
+  background: var(--green);
+  color: white;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* BOTTOM BAR */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+.bottom-btn {
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.bottom-btn:hover { background: var(--bg); }
+.bottom-btn.primary {
+  background: var(--green-dark);
+  color: white;
+  border-color: var(--green-dark);
+}
+.bottom-btn.primary:hover { background: var(--green-mid); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>9-Month Bible Reading Plan</h1>
+  <p>Genesis to Revelation · 270 days</p>
+  <div class="header-prog">
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-meta">
+      <span id="prog-label">0 of 270 days completed</span>
+      <span id="prog-pct">0%</span>
+    </div>
+  </div>
+</header>
+
+<div id="banner-area"></div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="section-label" id="section-label"></div>
+<div class="cards" id="cards"></div>
+
+<div class="bottom-bar">
+  <button class="bottom-btn" onclick="jumpToday()">Today</button>
+  <button class="bottom-btn primary" onclick="markTodayDone()">Mark today done</button>
+  <button class="bottom-btn" onclick="confirmReset()">Reset</button>
+</div>
+
+<script>
+const BOOKS = [
+  {b:"Genesis",nt:false,r:["1–3","4–7","8–11","12–15","16–18","19–22","23–26","27–30","31–34","35–38","39–42","43–46","47–50"]},
+  {b:"Exodus",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–32","33–36","37–40"]},
+  {b:"Leviticus",nt:false,r:["1–4","5–8","9–12","13–15","16–19","20–23","24–27"]},
+  {b:"Numbers",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–32","33–36"]},
+  {b:"Deuteronomy",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–32","33–34"]},
+  {b:"Joshua",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24"]},
+  {b:"Judges",nt:false,r:["1–4","5–8","9–12","13–16","17–21"]},
+  {b:"Ruth",nt:false,r:["1–4"]},
+  {b:"1 Samuel",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–31"]},
+  {b:"2 Samuel",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24"]},
+  {b:"1 Kings",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–22"]},
+  {b:"2 Kings",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–25"]},
+  {b:"1 Chronicles",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–29"]},
+  {b:"2 Chronicles",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–32","33–36"]},
+  {b:"Ezra",nt:false,r:["1–4","5–7","8–10"]},
+  {b:"Nehemiah",nt:false,r:["1–4","5–8","9–11","12–13"]},
+  {b:"Esther",nt:false,r:["1–5","6–10"]},
+  {b:"Job",nt:false,r:["1–5","6–10","11–15","16–20","21–25","26–30","31–35","36–39","40–42"]},
+  {b:"Psalms",nt:false,r:["1–10","11–20","21–30","31–40","41–50","51–60","61–70","71–80","81–90","91–100","101–110","111–120","121–130","131–140","141–150"]},
+  {b:"Proverbs",nt:false,r:["1–5","6–10","11–15","16–20","21–25","26–31"]},
+  {b:"Ecclesiastes",nt:false,r:["1–4","5–8","9–12"]},
+  {b:"Song of Solomon",nt:false,r:["1–4","5–8"]},
+  {b:"Isaiah",nt:false,r:["1–5","6–10","11–15","16–20","21–25","26–30","31–35","36–40","41–45","46–50","51–55","56–60","61–66"]},
+  {b:"Jeremiah",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–32","33–36","37–40","41–44","45–48","49–52"]},
+  {b:"Lamentations",nt:false,r:["1–2","3–5"]},
+  {b:"Ezekiel",nt:false,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28","29–32","33–36","37–40","41–44","45–48"]},
+  {b:"Daniel",nt:false,r:["1–3","4–6","7–9","10–12"]},
+  {b:"Hosea",nt:false,r:["1–5","6–9","10–14"]},
+  {b:"Joel",nt:false,r:["1–3"]},
+  {b:"Amos",nt:false,r:["1–4","5–9"]},
+  {b:"Obadiah",nt:false,r:["1"]},
+  {b:"Jonah",nt:false,r:["1–4"]},
+  {b:"Micah",nt:false,r:["1–4","5–7"]},
+  {b:"Nahum",nt:false,r:["1–3"]},
+  {b:"Habakkuk",nt:false,r:["1–3"]},
+  {b:"Zephaniah",nt:false,r:["1–3"]},
+  {b:"Haggai",nt:false,r:["1–2"]},
+  {b:"Zechariah",nt:false,r:["1–4","5–8","9–12","13–14"]},
+  {b:"Malachi",nt:false,r:["1–4"]},
+  {b:"Matthew",nt:true,r:["1–4","5–7","8–10","11–13","14–16","17–19","20–22","23–25","26–28"]},
+  {b:"Mark",nt:true,r:["1–4","5–8","9–12","13–16"]},
+  {b:"Luke",nt:true,r:["1–4","5–8","9–12","13–16","17–20","21–24"]},
+  {b:"John",nt:true,r:["1–4","5–8","9–12","13–16","17–21"]},
+  {b:"Acts",nt:true,r:["1–4","5–8","9–12","13–16","17–20","21–24","25–28"]},
+  {b:"Romans",nt:true,r:["1–4","5–8","9–11","12–16"]},
+  {b:"1 Corinthians",nt:true,r:["1–4","5–8","9–12","13–16"]},
+  {b:"2 Corinthians",nt:true,r:["1–5","6–9","10–13"]},
+  {b:"Galatians",nt:true,r:["1–3","4–6"]},
+  {b:"Ephesians",nt:true,r:["1–3","4–6"]},
+  {b:"Philippians",nt:true,r:["1–4"]},
+  {b:"Colossians",nt:true,r:["1–4"]},
+  {b:"1 Thessalonians",nt:true,r:["1–5"]},
+  {b:"2 Thessalonians",nt:true,r:["1–3"]},
+  {b:"1 Timothy",nt:true,r:["1–6"]},
+  {b:"2 Timothy",nt:true,r:["1–4"]},
+  {b:"Titus",nt:true,r:["1–3"]},
+  {b:"Philemon",nt:true,r:["1"]},
+  {b:"Hebrews",nt:true,r:["1–4","5–8","9–10","11–13"]},
+  {b:"James",nt:true,r:["1–3","4–5"]},
+  {b:"1 Peter",nt:true,r:["1–5"]},
+  {b:"2 Peter",nt:true,r:["1–3"]},
+  {b:"1 John",nt:true,r:["1–5"]},
+  {b:"2 John",nt:true,r:["1"]},
+  {b:"3 John",nt:true,r:["1"]},
+  {b:"Jude",nt:true,r:["1"]},
+  {b:"Revelation",nt:true,r:["1–4","5–8","9–12","13–16","17–19","20–22"]}
+];
+
+const allDays = [];
+BOOKS.forEach(bk => bk.r.forEach(ref => allDays.push({book:bk.b, ref, nt:bk.nt})));
+const TOTAL = allDays.length;
+
+const MONTH_STARTS = [0,30,60,90,120,150,180,210,240];
+const MONTH_LABELS = ["Month 1","Month 2","Month 3","Month 4","Month 5","Month 6","Month 7","Month 8","Month 9"];
+const MONTH_DESC = [
+  "Genesis – Numbers","Deuteronomy – Judges","1 Samuel – 1 Chronicles",
+  "2 Chronicles – Psalms","Psalms – Isaiah","Isaiah – Ezekiel",
+  "Ezekiel – Malachi","Matthew – Acts","Romans – Revelation"
+];
+
+const VERSES = [
+  "Thy word is a lamp unto my feet, and a light unto my path. — Psalm 119:105",
+  "Man shall not live by bread alone, but by every word of God. — Luke 4:4",
+  "All scripture is given by inspiration of God. — 2 Timothy 3:16",
+  "Blessed is he that readeth, and they that hear. — Revelation 1:3",
+  "Wherewithal shall a young man cleanse his way? By taking heed according to thy word. — Psalm 119:9",
+  "The entrance of thy words giveth light. — Psalm 119:130",
+  "Search the scriptures; for in them ye think ye have eternal life. — John 5:39"
+];
+
+let done = new Set();
+let planStart = 0;
+let currentMonth = 0;
+
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem('bp_done') || '[]');
+    done = new Set(d.map(Number));
+    planStart = parseInt(localStorage.getItem('bp_start') || '0');
+    if (!planStart) {
+      planStart = Math.floor(Date.now() / 86400000);
+      localStorage.setItem('bp_start', planStart);
+    }
+  } catch(e) { done = new Set(); }
+}
+
+function save() {
+  localStorage.setItem('bp_done', JSON.stringify([...done]));
+}
+
+function todayIndex() {
+  return Math.floor(Date.now() / 86400000) - planStart;
+}
+
+function todayDateStr() {
+  return new Date().toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+}
+
+function monthOf(idx) {
+  for (let i = MONTH_STARTS.length - 1; i >= 0; i--) {
+    if (idx >= MONTH_STARTS[i]) return i;
+  }
+  return 0;
+}
+
+function updateProg() {
+  const n = done.size;
+  const pct = Math.round(n / TOTAL * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = n + ' of ' + TOTAL + ' days completed';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+function renderBanner() {
+  const area = document.getElementById('banner-area');
+  const ti = todayIndex();
+
+  if (ti >= TOTAL) {
+    area.innerHTML = `<div class="finished-banner">
+      <h3>You have finished the Bible!</h3>
+      <p>From Genesis to Revelation — what a journey. To God be the glory.</p>
+    </div>`;
+    return;
+  }
+
+  if (ti < 0) {
+    area.innerHTML = '';
+    return;
+  }
+
+  const d = allDays[ti];
+  const verse = VERSES[ti % VERSES.length];
+  const isDone = done.has(ti);
+
+  area.innerHTML = `<div class="today-banner">
+    <div class="banner-top">
+      <div class="banner-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+      </div>
+      <span class="banner-label">Today's reading</span>
+      <span class="banner-date">${todayDateStr()}</span>
+    </div>
+    <div class="banner-body">
+      <div class="banner-day">Day ${ti + 1} of ${TOTAL}</div>
+      <div class="banner-reading">${d.book} ${d.ref}</div>
+      <div class="banner-verse">${verse}</div>
+      ${!isDone ? `<button class="banner-btn" onclick="markTodayDone()">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+        Mark as done
+      </button>` : `<div style="font-size:13px;color:var(--green-mid);font-weight:500;">✓ Completed today</div>`}
+    </div>
+  </div>`;
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  MONTH_LABELS.forEach((lbl, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === currentMonth ? ' active' : '');
+    b.textContent = lbl;
+    b.onclick = () => { currentMonth = i; renderTabs(); renderCards(); updateSectionLabel(); };
+    tabs.appendChild(b);
+  });
+}
+
+function updateSectionLabel() {
+  document.getElementById('section-label').textContent = MONTH_LABELS[currentMonth] + ' — ' + MONTH_DESC[currentMonth];
+}
+
+function renderCards() {
+  const container = document.getElementById('cards');
+  container.innerHTML = '';
+  const start = MONTH_STARTS[currentMonth];
+  const end = currentMonth < 8 ? MONTH_STARTS[currentMonth + 1] : TOTAL;
+  const ti = todayIndex();
+
+  let weekGroup = null;
+  let lastWeek = -1;
+
+  for (let i = start; i < end; i++) {
+    const d = allDays[i];
+    const globalDay = i;
+    const weekNum = Math.floor(i / 7) + 1;
+
+    if (weekNum !== lastWeek) {
+      weekGroup = document.createElement('div');
+      weekGroup.className = 'week-group';
+      const wl = document.createElement('div');
+      wl.className = 'week-label-row';
+      wl.textContent = 'Week ' + weekNum;
+      weekGroup.appendChild(wl);
+      container.appendChild(weekGroup);
+      lastWeek = weekNum;
+    }
+
+    const row = document.createElement('div');
+    const isDone = done.has(globalDay);
+    const isToday = globalDay === ti;
+    row.className = 'day-row' + (isDone ? ' done-row' : '') + (isToday ? ' today-row' : '');
+    row.dataset.idx = globalDay;
+
+    const chk = document.createElement('div');
+    chk.className = 'day-check';
+
+    const info = document.createElement('div');
+    info.className = 'day-info';
+    info.innerHTML = `
+      <div class="day-num-label">${isToday ? 'Today · Day ' + (globalDay + 1) : 'Day ' + (globalDay + 1)}</div>
+      <div class="day-reading">${d.book} ${d.ref}</div>
+      <span class="day-book-tag ${d.nt ? 'tag-nt' : 'tag-ot'}">${d.nt ? 'New Testament' : 'Old Testament'}</span>
+    `;
+
+    row.appendChild(chk);
+    row.appendChild(info);
+
+    if (isToday && !isDone) {
+      const badge = document.createElement('span');
+      badge.className = 'today-badge';
+      badge.textContent = 'Today';
+      row.appendChild(badge);
+    }
+
+    row.addEventListener('click', () => {
+      if (done.has(globalDay)) done.delete(globalDay);
+      else done.add(globalDay);
+      save();
+      updateProg();
+      renderBanner();
+      renderCards();
+    });
+
+    weekGroup.appendChild(row);
+  }
+}
+
+function jumpToday() {
+  const ti = todayIndex();
+  const m = Math.max(0, Math.min(8, monthOf(Math.max(0, Math.min(ti, TOTAL - 1)))));
+  currentMonth = m;
+  renderTabs();
+  renderCards();
+  updateSectionLabel();
+  setTimeout(() => {
+    const todayRow = document.querySelector('.today-row');
+    if (todayRow) todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 100);
+}
+
+function markTodayDone() {
+  const ti = todayIndex();
+  if (ti >= 0 && ti < TOTAL) {
+    done.add(ti);
+    save();
+    updateProg();
+    renderBanner();
+    renderCards();
+  }
+}
+
+function confirmReset() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    done.clear();
+    save();
+    updateProg();
+    renderBanner();
+    renderCards();
+  }
+}
+
+load();
+updateProg();
+renderBanner();
+renderTabs();
+updateSectionLabel();
+renderCards();
+
+setTimeout(() => {
+  const ti = todayIndex();
+  if (ti >= 0 && ti < TOTAL) {
+    const m = monthOf(ti);
+    if (m !== currentMonth) {
+      currentMonth = m;
+      renderTabs();
+      renderCards();
+      updateSectionLabel();
+    }
+    setTimeout(() => {
+      const todayRow = document.querySelector('.today-row');
+      if (todayRow) todayRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 200);
+  }
+}, 300);
+</script>
+</body>
+</html>
